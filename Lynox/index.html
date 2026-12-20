@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>abdou_rz_09 — Bio Link</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for crisp social & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Cinzel / Poppins for sharp stylized typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Fonts & Core Resets */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #06090f;
+            color: #eef6ff;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow: hidden;
+            isolation: isolate;
+            user-select: none;
+        }
+
+        .display-title {
+            font-family: 'Cinzel', 'Montserrat', serif;
+            font-style: italic;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 18px rgba(224, 242, 254, 0.85), 0 0 36px rgba(56, 189, 248, 0.42);
+        }
+
+        .subtitle-glow {
+            font-family: 'Montserrat', sans-serif;
+            font-style: italic;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 12px rgba(186, 230, 253, 0.65);
+        }
+
+        /* Static Frost/Amber Ambient Glow behind Avatar */
+        .avatar-static-glow {
+            box-shadow: 0 0 24px rgba(125, 211, 252, 0.34), 0 0 46px rgba(245, 158, 11, 0.18);
+        }
+
+        /* Continuous Living Motion for Avatar Image Only (Frame stays static) */
+        @keyframes avatarAliveMotion {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0) scale(1);
+            }
+            25% {
+                transform: translate3d(1.5px, -2px, 0) scale(1.022);
+            }
+            50% {
+                transform: translate3d(0px, -3px, 0) scale(1.03);
+            }
+            75% {
+                transform: translate3d(-1.5px, -1.5px, 0) scale(1.02);
+            }
+        }
+
+        .avatar-living-img {
+            animation: avatarAliveMotion 5.5s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Balanced Smooth Image Rendering */
+        .smooth-hd-img {
+            image-rendering: auto;
+            filter: contrast(1.02) saturate(1.04);
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .smooth-hd-deco {
+            image-rendering: auto;
+            filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.35));
+            backface-visibility: hidden;
+        }
+
+        /* Glassmorphism Card matched to snowy night tones */
+        .discord-glass {
+            background: rgba(13, 20, 31, 0.56);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(186, 230, 253, 0.16);
+            box-shadow: 0 12px 35px rgba(2, 6, 14, 0.72), inset 0 1px 0 rgba(224, 242, 254, 0.12);
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .discord-glass:hover {
+            border-color: rgba(125, 211, 252, 0.35);
+            box-shadow: 0 16px 45px rgba(2, 6, 14, 0.85), 0 0 22px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Custom Range Sliders (Volume & Seek Bar) */
+        input[type="range"].cyber-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(186, 230, 253, 0.18);
+            border-radius: 999px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        input[type="range"].cyber-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #f0f9ff;
+            box-shadow: 0 0 10px rgba(125, 211, 252, 0.95);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].cyber-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+        }
+
+        input[type="range"].cyber-slider::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border: none;
+            border-radius: 50%;
+            background: #f0f9ff;
+            box-shadow: 0 0 10px rgba(125, 211, 252, 0.95);
+            cursor: pointer;
+        }
+
+        /* Social Icon Glow */
+        .social-btn {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: drop-shadow(0 0 8px rgba(186, 230, 253, 0.45));
+        }
+
+        .social-btn:hover {
+            transform: translateY(-4px) scale(1.12);
+            filter: drop-shadow(0 0 16px rgba(125, 211, 252, 0.95));
+        }
+
+        /* Interactive Cursor Radial Spotlight */
+        #cursor-spotlight {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            background: radial-gradient(450px circle at var(--mx, 50%) var(--my, 50%), rgba(125, 211, 252, 0.11), transparent 70%);
+            transition: opacity 0.4s ease;
+        }
+
+        /* Dynamic Holographic Sheen on Discord Card */
+        .discord-glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(240px circle at var(--card-x, 50%) var(--card-y, 50%), rgba(186, 230, 253, 0.16), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        .discord-glass:hover::before {
+            opacity: 1;
+        }
+
+        /* 3D Parallax Scene Container */
+        #parallax-stage {
+            transition: transform 0.12s ease-out;
+            will-change: transform;
+        }
+
+        /* Click to Enter Overlay */
+        #enter-overlay {
+            background: rgba(5, 9, 15, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 9999;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+
+        #enter-overlay.hidden-overlay {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        #bg-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: -2;
+            filter: contrast(1.04) saturate(1.04) brightness(0.92);
+            transform: scale(1.14) translateZ(0);
+            transform-origin: center center;
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+
+    <!-- AUDIO STREAM: øneheart x reidenshi - snowfall.mp3 -->
+    <audio id="bg-audio" loop preload="auto" playsinline>
+        <source src="./øneheart x reidenshi - snowfall.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. FULL-SCREEN VIDEO BACKGROUND: background.mp4 -->
+    <video id="bg-video" autoplay loop muted playsinline preload="auto">
+        <source src="./background.mp4" type="video/mp4">
+    </video>
+    <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-950/60 via-sky-950/35 to-slate-950/75 pointer-events-none"></div>
+
+    <!-- Interactive Cursor Spotlight & Shockwave Canvas -->
+    <div id="cursor-spotlight"></div>
+    <canvas id="fx-canvas" class="fixed inset-0 z-10 pointer-events-none"></canvas>
+
+    <!-- 3. CLICK TO ENTER OVERLAY -->
+    <div id="enter-overlay" class="fixed inset-0 flex flex-col items-center justify-center cursor-pointer select-none">
+        <div class="text-center px-6">
+            <p class="text-sky-100 text-base sm:text-xl font-mono tracking-[0.28em] uppercase drop-shadow-[0_0_12px_rgba(125,211,252,0.7)] animate-pulse">
+                [ click to enter ]
+            </p>
+            <p class="text-sky-200/50 text-[11px] font-mono tracking-[0.2em] uppercase mt-2.5">
+                Abdou Rz • discord.gg/HDg4SvuSbu
+            </p>
+        </div>
+    </div>
+
+    <!-- 2. FALLING SNOW / FROST FLAKES CANVAS -->
+    <canvas id="petals-canvas" class="fixed inset-0 z-10 pointer-events-none"></canvas>
+
+    <!-- 4. TOP-LEFT VOLUME CONTROL -->
+    <div class="fixed top-4 left-4 sm:top-6 sm:left-6 z-30 flex items-center">
+        <div class="flex items-center gap-2.5 px-3 h-12 rounded-2xl bg-slate-950/55 hover:bg-slate-900/65 backdrop-blur-md border border-sky-200/20 shadow-lg transition-all">
+            <button 
+                id="audio-toggle" 
+                aria-label="Mute / Unmute Background Audio"
+                class="w-7 h-7 flex items-center justify-center text-sky-100 transition-transform active:scale-90 cursor-pointer"
+                title="Mute / Unmute"
+            >
+                <i id="audio-icon" class="fa-solid fa-volume-high text-base drop-shadow-[0_0_8px_rgba(125,211,252,0.65)]"></i>
+            </button>
+
+            <input 
+                id="volume-slider" 
+                type="range" 
+                min="0" 
+                max="100" 
+                value="75" 
+                aria-label="Volume Control"
+                title="Volume"
+                class="cyber-slider w-20 sm:w-24 h-1.5"
+            />
+            <span id="volume-percent" class="text-[11px] font-bold text-sky-100/85 w-8 text-right">75%</span>
+        </div>
+    </div>
+
+    <!-- TOP-RIGHT LIVE ALGERIA TIME (STORE BUTTON REMOVED) -->
+    <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-30 flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 px-3.5 h-11 rounded-2xl bg-slate-950/55 backdrop-blur-md border border-sky-200/20 text-sky-100/90 text-xs font-semibold shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="tracking-widest" id="algeria-clock">DZ • --:--:--</span>
+        </div>
+    </div>
+
+    <!-- 5. MAIN CENTERED BIO-LINK PROFILE CONTAINER -->
+    <main id="parallax-stage" class="relative z-20 w-full max-w-md px-5 py-6 flex flex-col items-center text-center">
+
+        <!-- Main Circular Avatar -->
+        <div id="avatar-reactive-wrap" class="relative mb-4 flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 group transition-transform duration-150">
+            <img 
+                id="main-avatar"
+                src="https://cdn.discordapp.com/avatars/1219714338491859089/f839904f8022e2073af442a8be5fa67a.webp?size=512" 
+                onerror="this.src='https://placehold.co/512x512/0d141f/7dd3fc?text=AB'"
+                alt="abdou_rz_09 Avatar" 
+                class="w-full h-full object-cover rounded-full avatar-static-glow avatar-living-img smooth-hd-img relative z-10"
+            />
+            <img 
+                src="https://cdn.discordapp.com/media/v1/collectibles-shop/1462116613674373345/static" 
+                onerror="this.style.display='none'"
+                alt="" 
+                aria-hidden="true"
+                class="absolute inset-0 w-full h-full scale-[1.24] object-contain pointer-events-none smooth-hd-deco z-20"
+            />
+            <canvas id="avatar-petals-canvas" class="absolute -inset-4 w-[144px] h-[144px] pointer-events-none z-30"></canvas>
+        </div>
+
+        <!-- Bold Italic Glowing Display Name -->
+        <h1 id="scramble-name" data-value="Abdou Rz" class="display-title text-2xl sm:text-4xl text-sky-50 uppercase tracking-wider cursor-default">
+            Abdou Rz
+        </h1>
+
+        <!-- Updated Bio under name -->
+        <div class="mt-1.5 px-2 space-y-0.5">
+            <p class="subtitle-glow text-[11px] sm:text-xs text-sky-200/95 uppercase">
+                My Community Server: <a href="https://discord.gg/HDg4SvuSbu" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition-colors">discord.gg/HDg4SvuSbu</a>
+            </p>
+            <p class="text-[10px] sm:text-[11px] text-sky-100/75 font-medium">
+                Shop Server 100% Guaranteed: <span class="text-amber-300">(In Update)</span>
+            </p>
+        </div>
+
+        <!-- Location Pin: Algeria -->
+        <div class="flex items-center justify-center gap-1.5 mt-2 text-sky-100/90 text-xs sm:text-sm font-medium drop-shadow-[0_0_8px_rgba(125,211,252,0.45)]">
+            <i class="fa-solid fa-location-dot text-sky-300 text-xs"></i>
+            <span>Algeria</span>
+        </div>
+
+        <!-- DISCORD PRESENCE GLASSMORPHISM CARD -->
+        <div 
+            id="discord-card"
+            class="discord-glass w-full max-w-[340px] rounded-2xl p-3.5 mt-4 flex items-center gap-3.5 text-left relative cursor-pointer"
+            title="Click to copy Discord username: abdou_rz_09"
+        >
+            <div 
+                id="copy-tooltip" 
+                class="copy-toast opacity-0 -translate-y-1 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-slate-950 text-sky-100 text-xs font-semibold px-3 py-1.5 rounded-lg border border-sky-300/25 shadow-xl whitespace-nowrap flex items-center gap-1.5 z-30"
+            >
+                <i class="fa-solid fa-check text-emerald-400"></i>
+                <span>Copied <strong>abdou_rz_09</strong>!</span>
+            </div>
+
+            <div class="relative shrink-0 w-14 h-14 flex items-center justify-center">
+                <img 
+                    src="https://cdn.discordapp.com/avatars/1219714338491859089/f839904f8022e2073af442a8be5fa67a.webp?size=128" 
+                    onerror="this.src='https://placehold.co/128x128/0d141f/7dd3fc?text=A'"
+                    alt="abdou_rz_09 avatar" 
+                    class="w-full h-full object-cover rounded-full avatar-living-img smooth-hd-img relative z-10"
+                />
+                <img 
+                    src="https://cdn.discordapp.com/media/v1/collectibles-shop/1462116613674373345/static" 
+                    onerror="this.style.display='none'"
+                    alt="" 
+                    aria-hidden="true"
+                    class="absolute inset-0 w-full h-full scale-[1.24] object-contain pointer-events-none smooth-hd-deco z-20"
+                />
+                <span 
+                    id="discord-status-badge"
+                    title="Do Not Disturb"
+                    class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#da3e44] border-[3px] border-[#0d141f] flex items-center justify-center shadow-md z-30 transition-colors duration-200"
+                >
+                    <span id="discord-status-inner" class="w-1.5 h-[2px] bg-[#0d141f] rounded-full"></span>
+                </span>
+            </div>
+
+            <div class="flex-1 min-w-0 ml-0.5 relative z-10">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-sky-50 font-bold text-sm sm:text-[15px] tracking-tight truncate">
+                        abdou_rz_09
+                    </span>
+
+                    <span id="discord-status-text" class="text-[10px] font-semibold uppercase tracking-wider text-rose-300/90">
+                        DND
+                    </span>
+                    <i class="fa-regular fa-copy text-sky-200/50 text-xs ml-auto hover:text-white transition-colors"></i>
+                </div>
+
+                <p id="discord-subtext" class="text-sky-100/75 text-xs truncate mt-0.5 font-medium">
+                    discord.gg/HDg4SvuSbu • Shop in Update
+                </p>
+            </div>
+        </div>
+
+        <!-- GLOWING SOCIAL MEDIA ICONS -->
+        <div class="flex items-center justify-center gap-5 sm:gap-6 mt-4">
+            <a href="https://www.tiktok.com/@lynox_zxx" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok: @lynox_zxx" class="social-btn text-sky-50 text-xl sm:text-2xl p-1">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="https://discord.gg/HDg4SvuSbu" target="_blank" rel="noopener noreferrer" aria-label="Community Server" title="Join Community Server" class="social-btn text-sky-50 text-xl sm:text-2xl p-1">
+                <i class="fa-solid fa-server"></i>
+            </a>
+            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify" class="social-btn text-sky-50 text-xl sm:text-2xl p-1">
+                <i class="fa-brands fa-spotify"></i>
+            </a>
+            <button id="discord-social-btn" type="button" aria-label="Discord" class="social-btn text-sky-50 text-xl sm:text-2xl p-1 cursor-pointer" title="Copy Discord: abdou_rz_09">
+                <i class="fa-brands fa-discord"></i>
+            </button>
+        </div>
+
+        <!-- BOTTOM MUSIC PLAYER BAR -->
+        <div class="discord-glass w-full max-w-[340px] rounded-2xl px-4 py-3 mt-4 text-left relative z-20">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <span id="dynamic-subtitle" class="subtitle-glow text-[11px] text-sky-50/95 uppercase truncate">
+                    øneheart x reidenshi - snowfall
+                </span>
+                <span class="text-[11px] font-mono text-sky-100/75 shrink-0">
+                    <span id="current-time">0:00</span> / <span id="total-duration">0:00</span>
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button 
+                    id="play-pause-btn" 
+                    type="button" 
+                    aria-label="Play or Pause Song"
+                    class="w-8 h-8 rounded-full bg-sky-300/20 hover:bg-sky-300/30 border border-sky-200/30 flex items-center justify-center text-sky-50 shrink-0 transition-all active:scale-90 cursor-pointer shadow-[0_0_12px_rgba(125,211,252,0.35)]"
+                    title="Play / Pause"
+                >
+                    <i id="play-pause-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+                </button>
+
+                <input 
+                    id="seek-slider" 
+                    type="range" 
+                    min="0" 
+                    max="100" 
+                    value="0" 
+                    step="0.1"
+                    aria-label="Seek Audio"
+                    class="cyber-slider w-full h-1.5"
+                />
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 6. BOTTOM-LEFT REAL LIVE PROFILE VIEW COUNTER -->
+    <div class="fixed bottom-4 left-5 sm:bottom-6 sm:left-7 z-30 flex items-center gap-2 text-sky-100/90 text-xs sm:text-sm font-semibold drop-shadow-[0_0_8px_rgba(125,211,252,0.55)]" title="Total Real Visitors">
+        <i class="fa-solid fa-eye text-sky-200 text-xs"></i>
+        <span id="view-count">...</span>
+    </div>
+
+    <!-- 7. INTERACTIVE JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ---------------------------------------------------------------
+               0A. LIVE DISCORD PRESENCE VIA LANYARD + OFFLINE DURATION TIMER
+               --------------------------------------------------------------- */
+            const DISCORD_USER_ID = '1219714338491859089';
+            const statusBadge = document.getElementById('discord-status-badge');
+            const statusInner = document.getElementById('discord-status-inner');
+            const statusText = document.getElementById('discord-status-text');
+            const discordSubtext = document.getElementById('discord-subtext');
+
+            let currentDiscordStatus = null;
+            let offlineStartTime = null;
+
+            function formatOfflineDuration(ms) {
+                const totalSec = Math.max(0, Math.floor(ms / 1000));
+                const hours = Math.floor(totalSec / 3600);
+                const mins = Math.floor((totalSec % 3600) / 60);
+                const secs = totalSec % 60;
+
+                if (hours > 0) return `Offline for ${hours}h ${mins}m ${secs}s`;
+                if (mins > 0) return `Offline for ${mins}m ${secs}s`;
+                return `Offline for ${secs}s`;
+            }
+
+            function updateOfflineTimerText() {
+                if (currentDiscordStatus !== 'offline' || !discordSubtext || !offlineStartTime) return;
+                discordSubtext.textContent = formatOfflineDuration(Date.now() - offlineStartTime);
+            }
+
+            function renderDiscordPresence(data) {
+                if (!data || !statusBadge || !statusText || !statusInner) return;
+                const status = data.discord_status || 'dnd';
+
+                if (status === 'offline') {
+                    if (currentDiscordStatus !== 'offline') {
+                        const savedStart = Number(localStorage.getItem('abdou_offline_since') || '0');
+                        offlineStartTime = savedStart > 0 ? savedStart : Date.now();
+                        localStorage.setItem('abdou_offline_since', String(offlineStartTime));
+                    }
+                } else {
+                    offlineStartTime = null;
+                    localStorage.removeItem('abdou_offline_since');
+                }
+                currentDiscordStatus = status;
+
+                const configs = {
+                    online: {
+                        bg: '#23a55a',
+                        label: 'ONLINE',
+                        color: 'text-emerald-400',
+                        innerClass: 'w-2 h-2 rounded-full bg-transparent'
+                    },
+                    idle: {
+                        bg: '#f0b232',
+                        label: 'IDLE',
+                        color: 'text-amber-300',
+                        innerClass: 'w-2 h-2 rounded-full bg-[#0d141f]'
+                    },
+                    dnd: {
+                        bg: '#da3e44',
+                        label: 'DND',
+                        color: 'text-rose-300',
+                        innerClass: 'w-1.5 h-[2px] rounded-full bg-[#0d141f]'
+                    },
+                    offline: {
+                        bg: '#80848e',
+                        label: 'OFFLINE',
+                        color: 'text-slate-300',
+                        innerClass: 'w-1.5 h-1.5 rounded-full bg-[#0d141f]'
+                    }
+                };
+
+                const cfg = configs[status] || configs.dnd;
+                statusBadge.style.backgroundColor = cfg.bg;
+                statusBadge.title = cfg.label;
+                statusInner.className = cfg.innerClass;
+                statusText.textContent = cfg.label;
+                statusText.className = `text-[10px] font-semibold uppercase tracking-wider ${cfg.color}`;
+
+                if (discordSubtext) {
+                    if (status === 'offline') {
+                        updateOfflineTimerText();
+                    } else {
+                        const customStatus = (data.activities || []).find(a => a.type === 4 && a.state);
+                        const gameActivity = (data.activities || []).find(a => a.type === 0 && a.name);
+                        if (gameActivity) {
+                            discordSubtext.textContent = `Playing ${gameActivity.name}`;
+                        } else if (customStatus) {
+                            discordSubtext.textContent = customStatus.state;
+                        } else {
+                            discordSubtext.textContent = `discord.gg/HDg4SvuSbu • ${cfg.label}`;
+                        }
+                    }
+                }
+            }
+
+            setInterval(() => {
+                if (currentDiscordStatus === 'offline') {
+                    updateOfflineTimerText();
+                }
+            }, 1000);
+
+            let lanyardSocket = null;
+            let heartbeatTimer = null;
+
+            function connectLanyard() {
+                try {
+                    lanyardSocket = new WebSocket('wss://api.lanyard.rest/socket');
+
+                    lanyardSocket.onmessage = (event) => {
+                        const msg = JSON.parse(event.data);
+                        if (msg.op === 1 && msg.d && msg.d.heartbeat_interval) {
+                            clearInterval(heartbeatTimer);
+                            heartbeatTimer = setInterval(() => {
+                                if (lanyardSocket.readyState === WebSocket.OPEN) {
+                                    lanyardSocket.send(JSON.stringify({ op: 3 }));
+                                }
+                            }, msg.d.heartbeat_interval);
+
+                            lanyardSocket.send(JSON.stringify({
+                                op: 2,
+                                d: { subscribe_to_id: DISCORD_USER_ID }
+                            }));
+                        } else if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
+                            renderDiscordPresence(msg.d);
+                        }
+                    };
+
+                    lanyardSocket.onclose = () => {
+                        clearInterval(heartbeatTimer);
+                        setTimeout(connectLanyard, 5000);
+                    };
+                } catch (e) {}
+            }
+            connectLanyard();
+
+            /* ---------------------------------------------------------------
+               0B. REAL LIVE VIEW COUNTER
+               --------------------------------------------------------------- */
+            const viewCountEl = document.getElementById('view-count');
+
+            function formatViews(num) {
+                if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+                if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+                return String(num);
+            }
+
+            async function initRealViewCounter() {
+                if (!viewCountEl) return;
+                const namespace = 'abdou-rz-09-biolink-dz';
+                const key = 'profile-views';
+
+                try {
+                    const res = await fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`, {
+                        cache: 'no-store'
+                    });
+                    if (!res.ok) throw new Error('Counter API error');
+                    const data = await res.json();
+                    const count = typeof data.count === 'number' ? data.count : 1;
+                    viewCountEl.textContent = formatViews(count);
+                } catch (err) {
+                    let localViews = parseInt(localStorage.getItem('abdou_local_views') || '0', 10) + 1;
+                    localStorage.setItem('abdou_local_views', String(localViews));
+                    viewCountEl.textContent = formatViews(localViews);
+                }
+            }
+            initRealViewCounter();
+
+            /* ---------------------------------------------------------------
+               A. INTERACTIVE CURSOR SPOTLIGHT, MAGNETIC WIND & SHOCKWAVES
+               --------------------------------------------------------------- */
+            const spotlight = document.getElementById('cursor-spotlight');
+            const parallaxStage = document.getElementById('parallax-stage');
+            const fxCanvas = document.getElementById('fx-canvas');
+            const fxCtx = fxCanvas.getContext('2d');
+            let fxW = fxCanvas.width = window.innerWidth;
+            let fxH = fxCanvas.height = window.innerHeight;
+
+            let mouseX = fxW / 2;
+            let mouseY = fxH / 2;
+            let windX = 0;
+            let lastMouseX = mouseX;
+
+            window.addEventListener('resize', () => {
+                fxW = fxCanvas.width = window.innerWidth;
+                fxH = fxCanvas.height = window.innerHeight;
+            });
+
+            const shockwaves = [];
+            const burstPetals = [];
+
+            function triggerClickBurst(x, y) {
+                shockwaves.push({ x, y, radius: 4, maxRadius: 130, alpha: 0.75 });
+                for (let i = 0; i < 10; i++) {
+                    const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+                    const speed = Math.random() * 3.2 + 1.8;
+                    burstPetals.push({
+                        x, y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.8,
+                        size: Math.random() * 3.5 + 2.5,
+                        alpha: 1,
+                        rot: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 0.15
+                    });
+                }
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                windX = Math.max(-2.5, Math.min(2.5, (mouseX - lastMouseX) * 0.08));
+                lastMouseX = mouseX;
+
+                if (spotlight) {
+                    spotlight.style.setProperty('--mx', mouseX + 'px');
+                    spotlight.style.setProperty('--my', mouseY + 'px');
+                }
+
+                if (parallaxStage) {
+                    const offsetX = ((mouseX / fxW) - 0.5) * -12;
+                    const offsetY = ((mouseY / fxH) - 0.5) * -12;
+                    parallaxStage.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+                }
+            });
+
+            function animateFx() {
+                fxCtx.clearRect(0, 0, fxW, fxH);
+                windX *= 0.94;
+
+                for (let i = shockwaves.length - 1; i >= 0; i--) {
+                    const sw = shockwaves[i];
+                    sw.radius += 4.5;
+                    sw.alpha *= 0.92;
+                    fxCtx.save();
+                    fxCtx.beginPath();
+                    fxCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                    fxCtx.strokeStyle = `rgba(125, 211, 252, ${sw.alpha})`;
+                    fxCtx.lineWidth = 1.8;
+                    fxCtx.stroke();
+                    fxCtx.restore();
+                    if (sw.alpha < 0.02) shockwaves.splice(i, 1);
+                }
+
+                for (let i = burstPetals.length - 1; i >= 0; i--) {
+                    const bp = burstPetals[i];
+                    bp.x += bp.vx;
+                    bp.y += bp.vy;
+                    bp.vy += 0.06;
+                    bp.rot += bp.vRot;
+                    bp.alpha -= 0.022;
+
+                    fxCtx.save();
+                    fxCtx.translate(bp.x, bp.y);
+                    fxCtx.rotate(bp.rot);
+                    fxCtx.fillStyle = `rgba(186, 230, 253, ${Math.max(0, bp.alpha)})`;
+                    fxCtx.beginPath();
+                    fxCtx.ellipse(0, 0, bp.size, bp.size * 0.55, 0, 0, Math.PI * 2);
+                    fxCtx.fill();
+                    fxCtx.restore();
+
+                    if (bp.alpha <= 0) burstPetals.splice(i, 1);
+                }
+
+                requestAnimationFrame(animateFx);
+            }
+            animateFx();
+
+            /* ---------------------------------------------------------------
+               B. FALLING SNOW / FROST FLAKES EFFECT
+               --------------------------------------------------------------- */
+            const canvas = document.getElementById('petals-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakeColors = [
+                'rgba(224, 242, 254, ',
+                'rgba(186, 230, 253, ',
+                'rgba(125, 211, 252, ',
+                'rgba(248, 250, 252, '
+            ];
+
+            function createPetal(maxW, maxH, isMini = false) {
+                return {
+                    x: Math.random() * maxW,
+                    y: Math.random() * maxH,
+                    size: isMini ? (Math.random() * 2.2 + 1.8) : (Math.random() * 4.2 + 2.8),
+                    speedY: isMini ? (Math.random() * 0.45 + 0.25) : (Math.random() * 1.1 + 0.55),
+                    speedX: isMini ? ((Math.random() - 0.5) * 0.35) : ((Math.random() - 0.5) * 0.75),
+                    opacity: Math.random() * 0.35 + 0.55,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.03,
+                    swayOffset: Math.random() * Math.PI * 2,
+                    colorBase: flakeColors[Math.floor(Math.random() * flakeColors.length)]
+                };
+            }
+
+            function drawSnowFlake(targetCtx, p) {
+                targetCtx.save();
+                targetCtx.translate(p.x, p.y);
+                targetCtx.rotate(p.angle);
+                targetCtx.fillStyle = p.colorBase + p.opacity + ')';
+                targetCtx.shadowColor = 'rgba(125, 211, 252, 0.35)';
+                targetCtx.shadowBlur = 5;
+                targetCtx.beginPath();
+                targetCtx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+                targetCtx.fill();
+                targetCtx.restore();
+            }
+
+            const petalCount = Math.min(65, Math.floor((width * height) / 20000));
+            const petals = Array.from({ length: petalCount }, () => createPetal(width, height, false));
+
+            const avatarCanvas = document.getElementById('avatar-petals-canvas');
+            const avatarCtx = avatarCanvas ? avatarCanvas.getContext('2d') : null;
+            if (avatarCanvas) {
+                avatarCanvas.width = 144;
+                avatarCanvas.height = 144;
+            }
+            const avatarPetals = Array.from({ length: 12 }, () => createPetal(144, 144, true));
+
+            function animatePetals() {
+                ctx.clearRect(0, 0, width, height);
+                for (const p of petals) {
+                    p.y += p.speedY;
+                    p.swayOffset += 0.02;
+                    p.x += p.speedX + Math.sin(p.swayOffset) * 0.45 + windX * 0.85;
+                    p.angle += p.spin + windX * 0.015;
+
+                    if (p.y > height + 15) {
+                        p.y = -15;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x > width + 15) p.x = -15;
+                    if (p.x < -15) p.x = width + 15;
+
+                    drawSnowFlake(ctx, p);
+                }
+
+                if (avatarCtx) {
+                    avatarCtx.clearRect(0, 0, 144, 144);
+                    for (const ap of avatarPetals) {
+                        ap.y += ap.speedY;
+                        ap.swayOffset += 0.03;
+                        ap.x += ap.speedX + Math.sin(ap.swayOffset) * 0.25;
+                        ap.angle += ap.spin;
+
+                        if (ap.y > 138) {
+                            ap.y = 8;
+                            ap.x = 20 + Math.random() * 104;
+                        }
+                        if (ap.x > 136) ap.x = 12;
+                        if (ap.x < 8) ap.x = 132;
+
+                        drawSnowFlake(avatarCtx, ap);
+                    }
+                }
+
+                requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+
+            /* ---------------------------------------------------------------
+               C. AUDIO ENGINE + VOLUME SLIDER + SEEK BAR + PLAY/PAUSE
+               --------------------------------------------------------------- */
+            const bgAudio = document.getElementById('bg-audio');
+            const avatarWrap = document.getElementById('avatar-reactive-wrap');
+            const audioToggle = document.getElementById('audio-toggle');
+            const audioIcon = document.getElementById('audio-icon');
+            const volumeSlider = document.getElementById('volume-slider');
+            const volumePercent = document.getElementById('volume-percent');
+
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const playPauseIcon = document.getElementById('play-pause-icon');
+            const seekSlider = document.getElementById('seek-slider');
+            const currentTimeEl = document.getElementById('current-time');
+            const totalDurationEl = document.getElementById('total-duration');
+
+            let isMuted = false;
+            let userPausedManually = false;
+            let isSeeking = false;
+
+            function formatTime(sec) {
+                if (!isFinite(sec) || sec < 0) return '0:00';
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return `${m}:${s < 10 ? '0' : ''}${s}`;
+            }
+
+            function updateSliderFill(slider, percent) {
+                if (!slider) return;
+                slider.style.background = `linear-gradient(to right, #38bdf8 0%, #f0f9ff ${percent}%, rgba(186,230,253,0.18) ${percent}%)`;
+            }
+
+            function syncAudioUI() {
+                if (!bgAudio) return;
+                const mutedNow = isMuted || bgAudio.muted || bgAudio.volume === 0;
+
+                if (audioIcon) {
+                    if (mutedNow) {
+                        audioIcon.className = 'fa-solid fa-volume-xmark text-base text-sky-200/50';
+                    } else if (bgAudio.volume < 0.45) {
+                        audioIcon.className = 'fa-solid fa-volume-low text-base drop-shadow-[0_0_8px_rgba(125,211,252,0.65)]';
+                    } else {
+                        audioIcon.className = 'fa-solid fa-volume-high text-base drop-shadow-[0_0_8px_rgba(125,211,252,0.65)]';
+                    }
+                }
+
+                if (playPauseIcon) {
+                    if (bgAudio.paused) {
+                        playPauseIcon.className = 'fa-solid fa-play text-xs ml-0.5';
+                    } else {
+                        playPauseIcon.className = 'fa-solid fa-pause text-xs';
+                    }
+                }
+            }
+
+            async function tryPlayAudio() {
+                if (!bgAudio) return false;
+                bgAudio.muted = isMuted;
+                try {
+                    await bgAudio.play();
+                    syncAudioUI();
+                    return true;
+                } catch (err) {
+                    syncAudioUI();
+                    return false;
+                }
+            }
+
+            if (bgAudio && volumeSlider) {
+                bgAudio.volume = 0.75;
+                updateSliderFill(volumeSlider, 75);
+
+                volumeSlider.addEventListener('input', (e) => {
+                    e.stopPropagation();
+                    const val = Number(volumeSlider.value);
+                    bgAudio.volume = val / 100;
+                    isMuted = val === 0;
+                    bgAudio.muted = isMuted;
+                    if (volumePercent) volumePercent.textContent = `${val}%`;
+                    updateSliderFill(volumeSlider, val);
+                    syncAudioUI();
+                });
+            }
+
+            if (bgAudio && seekSlider) {
+                bgAudio.addEventListener('loadedmetadata', () => {
+                    if (totalDurationEl) totalDurationEl.textContent = formatTime(bgAudio.duration);
+                });
+
+                bgAudio.addEventListener('timeupdate', () => {
+                    if (isSeeking || !bgAudio.duration) return;
+                    const progress = (bgAudio.currentTime / bgAudio.duration) * 100;
+                    seekSlider.value = progress;
+                    updateSliderFill(seekSlider, progress);
+                    if (currentTimeEl) currentTimeEl.textContent = formatTime(bgAudio.currentTime);
+                    if (totalDurationEl) totalDurationEl.textContent = formatTime(bgAudio.duration);
+                });
+
+                seekSlider.addEventListener('mousedown', () => { isSeeking = true; });
+                seekSlider.addEventListener('touchstart', () => { isSeeking = true; }, { passive: true });
+
+                seekSlider.addEventListener('input', (e) => {
+                    e.stopPropagation();
+                    const pct = Number(seekSlider.value);
+                    updateSliderFill(seekSlider, pct);
+                    if (bgAudio.duration && currentTimeEl) {
+                        currentTimeEl.textContent = formatTime((pct / 100) * bgAudio.duration);
+                    }
+                });
+
+                const finishSeek = (e) => {
+                    e.stopPropagation();
+                    if (bgAudio.duration) {
+                        bgAudio.currentTime = (Number(seekSlider.value) / 100) * bgAudio.duration;
+                    }
+                    isSeeking = false;
+                };
+
+                seekSlider.addEventListener('change', finishSeek);
+                seekSlider.addEventListener('mouseup', () => { isSeeking = false; });
+                seekSlider.addEventListener('touchend', () => { isSeeking = false; });
+            }
+
+            if (playPauseBtn) {
+                playPauseBtn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    if (!bgAudio) return;
+
+                    if (bgAudio.paused) {
+                        userPausedManually = false;
+                        await tryPlayAudio();
+                    } else {
+                        userPausedManually = true;
+                        bgAudio.pause();
+                        syncAudioUI();
+                    }
+                });
+            }
+
+            if (audioToggle) {
+                audioToggle.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    if (!bgAudio) return;
+
+                    if (bgAudio.paused && !userPausedManually) {
+                        isMuted = false;
+                        bgAudio.muted = false;
+                        await tryPlayAudio();
+                        return;
+                    }
+
+                    isMuted = !isMuted;
+                    bgAudio.muted = isMuted;
+
+                    if (!isMuted && bgAudio.volume === 0) {
+                        bgAudio.volume = 0.75;
+                        if (volumeSlider) {
+                            volumeSlider.value = 75;
+                            updateSliderFill(volumeSlider, 75);
+                        }
+                        if (volumePercent) volumePercent.textContent = '75%';
+                    }
+                    syncAudioUI();
+                });
+            }
+
+            if (bgAudio) {
+                bgAudio.addEventListener('play', syncAudioUI);
+                bgAudio.addEventListener('pause', syncAudioUI);
+                bgAudio.addEventListener('volumechange', syncAudioUI);
+            }
+
+            setInterval(() => {
+                const isActivelyPlaying = bgAudio && !bgAudio.paused && !bgAudio.muted && !isMuted && bgAudio.volume > 0;
+                if (!isActivelyPlaying) {
+                    if (avatarWrap) avatarWrap.style.transform = 'translate3d(0px, 0px, 0)';
+                    return;
+                }
+
+                if (avatarWrap) {
+                    const lift = -(Math.random() * 2.5 + 0.5);
+                    const sway = Math.max(-3, Math.min(3, windX * 1.4));
+                    avatarWrap.style.transform = `translate3d(${sway.toFixed(2)}px, ${lift.toFixed(2)}px, 0)`;
+                }
+            }, 130);
+
+            const enterOverlay = document.getElementById('enter-overlay');
+            const bgVideo = document.getElementById('bg-video');
+            let hasEntered = false;
+
+            async function handleEnterSite() {
+                if (!hasEntered) {
+                    hasEntered = true;
+                    if (enterOverlay) {
+                        enterOverlay.classList.add('hidden-overlay');
+                        enterOverlay.style.opacity = '0';
+                        enterOverlay.style.pointerEvents = 'none';
+                        setTimeout(() => {
+                            enterOverlay.style.display = 'none';
+                        }, 660);
+                    }
+                    try {
+                        if (bgVideo) {
+                            const playPromise = bgVideo.play();
+                            if (playPromise && typeof playPromise.catch === 'function') {
+                                playPromise.catch(() => {});
+                            }
+                        }
+                    } catch (err) {}
+                }
+
+                userPausedManually = false;
+                isMuted = false;
+                if (bgAudio) bgAudio.muted = false;
+                await tryPlayAudio();
+            }
+
+            window.addEventListener('click', (e) => {
+                if (e.target.closest('#enter-overlay')) return;
+                triggerClickBurst(e.clientX, e.clientY);
+
+                if (hasEntered && !userPausedManually && bgAudio && bgAudio.paused && !isMuted) {
+                    tryPlayAudio();
+                }
+            });
+
+            if (enterOverlay) {
+                enterOverlay.addEventListener('click', handleEnterSite);
+                enterOverlay.addEventListener('touchstart', handleEnterSite, { passive: true });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (!hasEntered && (e.key === 'Enter' || e.key === ' ')) {
+                    handleEnterSite();
+                }
+            });
+
+            /* ---------------------------------------------------------------
+               D. COPY DISCORD USERNAME ('abdou_rz_09') WITH TOOLTIP FEEDBACK
+               --------------------------------------------------------------- */
+            const discordCard = document.getElementById('discord-card');
+            const discordSocialBtn = document.getElementById('discord-social-btn');
+            const copyTooltip = document.getElementById('copy-tooltip');
+            let tooltipTimeout;
+
+            function copyDiscordTag() {
+                const username = 'abdou_rz_09';
+                const tempInput = document.createElement('input');
+                tempInput.value = username;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                } catch (err) {
+                    console.error('Copy failed', err);
+                }
+                document.body.removeChild(tempInput);
+
+                if (copyTooltip) {
+                    copyTooltip.classList.remove('opacity-0', '-translate-y-1');
+                    copyTooltip.classList.add('opacity-100', 'translate-y-0');
+
+                    clearTimeout(tooltipTimeout);
+                    tooltipTimeout = setTimeout(() => {
+                        copyTooltip.classList.add('opacity-0', '-translate-y-1');
+                        copyTooltip.classList.remove('opacity-100', 'translate-y-0');
+                    }, 2000);
+                }
+            }
+
+            if (discordCard) {
+                discordCard.addEventListener('click', copyDiscordTag);
+                discordCard.addEventListener('mousemove', (e) => {
+                    const rect = discordCard.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+
+                    discordCard.style.setProperty('--card-x', x + 'px');
+                    discordCard.style.setProperty('--card-y', y + 'px');
+                    discordCard.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                discordCard.addEventListener('mouseleave', () => {
+                    discordCard.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            }
+
+            if (discordSocialBtn) discordSocialBtn.addEventListener('click', copyDiscordTag);
+
+            /* ---------------------------------------------------------------
+               F. CYBER SCRAMBLE TEXT + ROTATING TAGLINES IN BOTTOM PLAYER
+               --------------------------------------------------------------- */
+            const scrambleEl = document.getElementById('scramble-name');
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%*?';
+            let scrambleInterval = null;
+
+            function runTextScramble() {
+                if (!scrambleEl) return;
+                const original = scrambleEl.dataset.value;
+                let iteration = 0;
+                clearInterval(scrambleInterval);
+                scrambleInterval = setInterval(() => {
+                    scrambleEl.innerText = original
+                        .split('')
+                        .map((letter, index) => {
+                            if (index < iteration) return original[index];
+                            return chars[Math.floor(Math.random() * chars.length)];
+                        })
+                        .join('');
+                    if (iteration >= original.length) clearInterval(scrambleInterval);
+                    iteration += 1 / 3;
+                }, 35);
+            }
+
+            if (scrambleEl) {
+                scrambleEl.addEventListener('mouseenter', runTextScramble);
+            }
+
+            const subtitles = ['øneheart x reidenshi - snowfall', 'DISCORD.GG/HDG4SVUSBU', 'SHOP SERVER: IN UPDATE', 'ABDOU RZ • ALGERIA'];
+            let subIdx = 0;
+            const subEl = document.getElementById('dynamic-subtitle');
+            setInterval(() => {
+                if (!subEl) return;
+                subIdx = (subIdx + 1) % subtitles.length;
+                subEl.style.opacity = '0';
+                setTimeout(() => {
+                    subEl.textContent = subtitles[subIdx];
+                    subEl.style.opacity = '1';
+                }, 250);
+            }, 4000);
+            if (subEl) subEl.style.transition = 'opacity 0.25s ease';
+
+            /* ---------------------------------------------------------------
+               G. LIVE ALGERIA (UTC+1) REAL-TIME CLOCK
+               --------------------------------------------------------------- */
+            const clockEl = document.getElementById('algeria-clock');
+            function updateAlgeriaTime() {
+                if (!clockEl) return;
+                try {
+                    const now = new Date();
+                    const dzTime = now.toLocaleTimeString('en-GB', {
+                        timeZone: 'Africa/Algiers',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                    clockEl.textContent = `DZ • ${dzTime}`;
+                } catch (e) {
+                    clockEl.textContent = 'DZ • LIVE';
+                }
+            }
+            updateAlgeriaTime();
+            setInterval(updateAlgeriaTime, 1000);
+        });
+    </script>
+</body>
+</html>
